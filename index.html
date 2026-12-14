@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChomnayPrak — កម្មវិធីកត់ត្រាចំណូលចំណាយ</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b63'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='bold' fill='white'%3ECP%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">រំលងទៅកាន់ខ្លឹមសារមេ</a>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="app-sidebar" class="sidebar" aria-label="ម៉ឺនុយមេ">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ChomnayPrak</span>
+          <span class="brand-subtitle">កត់ត្រាចំណូល និងចំណាយ</span>
+        </div>
+      </div>
+
+      <nav id="primary-nav" class="sidebar-nav" aria-label="ការរុករក">
+        <button type="button" class="nav-link active" data-view="overview" aria-current="page" title="ទំព័រដើម">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </span>
+          <span class="nav-label">ទំព័រដើម</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="transactions" title="បញ្ជីចំណូល-ចំណាយ">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+          </span>
+          <span class="nav-label">បញ្ជីចំណូល-ចំណាយ</span>
+          <span id="sidebar-tx-count" class="nav-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="reports" title="របាយការណ៍">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </span>
+          <span class="nav-label">របាយការណ៍</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="categories" title="ប្រភេទ">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </span>
+          <span class="nav-label">ប្រភេទ</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="profile" title="គណនី និងថវិកា">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span class="nav-label">គណនី និងថវិកា</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card" data-goto-view="profile" role="button" tabindex="0">
+          <div id="sidebar-user-avatar" class="user-avatar">SD</div>
+          <div class="sidebar-user-info">
+            <div id="sidebar-user-name" class="sidebar-user-name">សុខ ដារ៉ា</div>
+            <div class="sidebar-user-role">គណនីផ្ទាល់ខ្លួន</div>
+          </div>
+          <span class="sidebar-user-chevron" aria-hidden="true">&rsaquo;</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- ==================== RIGHT MAIN COLUMN ==================== -->
+    <div class="main-column">
+      <div class="sticky-header-group">
+        <header class="topbar" role="banner">
+          <div class="topbar-inner">
+            <div class="topbar-left">
+              <button
+                type="button"
+                id="mobile-menu-btn"
+                class="mobile-menu-btn"
+                aria-label="បើកម៉ឺនុយ"
+                aria-expanded="false"
+                aria-controls="app-sidebar"
+              >
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+              </button>
+
+              <div class="topbar-page-meta">
+                <div id="topbar-page-title" class="topbar-page-title">ទំព័រដើម</div>
+                <div id="topbar-clock" class="topbar-clock"></div>
+              </div>
+            </div>
+
+            <div class="topbar-right">
+              <div id="budget-pill" class="budget-pill" title="ស្ថានភាពចំណាយប្រចាំខែ">
+                <span class="budget-pill-dot" aria-hidden="true"></span>
+                <span id="budget-pill-text">ថវិកា 0%</span>
+              </div>
+
+              <button type="button" id="open-add-modal-btn" class="btn btn-primary btn-sm">
+                + បន្ថែមថ្មី
+              </button>
+
+              <button type="button" class="topbar-profile-chip" data-goto-view="profile" aria-label="បើកគណនី">
+                <span id="topbar-user-avatar" class="user-avatar user-avatar-sm">SD</span>
+                <span class="topbar-user-meta">
+                  <strong id="topbar-user-name">សុខ ដារ៉ា</strong>
+                  <small>គណនីផ្ទាល់ខ្លួន</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Global Budget Warning Banner (Fixed at top when scrolling) -->
+        <div id="budget-alert-banner" class="budget-banner hidden" role="alert">
+          <div class="budget-banner-inner">
+            <div class="budget-banner-content">
+              <strong id="budget-banner-title">សូមប្រយ័ត្ន!</strong>
+              <span id="budget-banner-message"></span>
+            </div>
+            <div class="budget-banner-actions">
+              <button type="button" id="adjust-budget-shortcut" class="btn btn-outline btn-xs">
+                កែសម្រួលកំណត់ចំណាយ
+              </button>
+              <button type="button" id="dismiss-budget-banner" class="icon-btn banner-close-btn" aria-label="បិទការព្រមាន">
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Notification Container -->
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Main Application Views -->
+      <main id="main-content" class="app-container">
+        <!-- ==================== OVERVIEW VIEW ==================== -->
+        <section id="view-overview" class="view-section active" aria-labelledby="overview-heading">
+          <!-- Hero Welcome Banner -->
+          <div class="hero-banner">
+            <div class="hero-banner-left">
+              <div class="hero-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <div>
+                <h1 id="overview-heading" class="hero-title">សួស្តី, សុខ ដារ៉ា</h1>
+                <p id="current-date-label" class="hero-subtitle">តាមដានចំណូល ចំណាយ និងប្រាក់សល់របស់អ្នកបានយ៉ាងងាយស្រួល</p>
+              </div>
+            </div>
+            <div class="hero-banner-actions">
+              <button type="button" id="overview-add-btn" class="btn btn-hero-light">
+                + បន្ថែមថ្មី
+              </button>
+              <button type="button" class="btn btn-hero-dark" data-goto-view="transactions">
+                មើលបញ្ជីទាំងអស់
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Summary KPI Cards -->
+          <section class="summary-grid" aria-label="សង្ខេបប្រាក់">
+            <article class="summary-card card-featured hover-lift">
+              <div class="kpi-top">
+                <span class="kpi-icon kpi-icon-glass" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </span>
+                <span id="kpi-balance-badge" class="kpi-badge kpi-badge-glass">សល់ប្រាក់</span>
+              </div>
+              <div class="summary-label">ប្រាក់សល់បច្ចុប្បន្ន</div>
+              <div id="summary-balance" class="summary-value">$0.00</div>
+              <div id="summary-balance-meta" class="summary-meta">0 កំណត់ត្រា</div>
+            </article>
+
+            <article class="summary-card hover-lift">
+              <div class="kpi-top">
+                <span class="kpi-icon kpi-icon-income" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    <polyline points="17 6 23 6 23 12" />
+                  </svg>
+                </span>
+                <span id="kpi-income-badge" class="kpi-badge kpi-badge-income">+0</span>
+              </div>
+              <div class="summary-label">ចំណូលសរុប</div>
+              <div id="summary-income" class="summary-value text-income">$0.00</div>
+              <div id="summary-income-meta" class="summary-meta">0 ដង</div>
+            </article>
+
+            <article class="summary-card hover-lift">
+              <div class="kpi-top">
+                <span class="kpi-icon kpi-icon-expense" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                    <polyline points="17 18 23 18 23 12" />
+                  </svg>
+                </span>
+                <span id="kpi-expense-badge" class="kpi-badge kpi-badge-expense">0</span>
+              </div>
+              <div class="summary-label">ចំណាយសរុប</div>
+              <div id="summary-expenses" class="summary-value text-expense">$0.00</div>
+              <div id="summary-expense-meta" class="summary-meta">0 ដង</div>
+            </article>
+
+            <article class="summary-card hover-lift">
+              <div class="kpi-top">
+                <span class="kpi-icon kpi-icon-month" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <span id="kpi-month-badge" class="kpi-badge">0%</span>
+              </div>
+              <div class="summary-label">ចំណាយខែនេះ</div>
+              <div id="summary-month" class="summary-value">$0.00</div>
+              <div class="budget-progress-wrap">
+                <div class="budget-progress-bar">
+                  <div id="summary-budget-fill" class="budget-progress-fill" style="width: 0%;"></div>
+                </div>
+                <div id="summary-month-meta" class="summary-meta">កំណត់ខែនេះ $0.00</div>
+              </div>
+            </article>
+          </section>
+
+          <!-- 2 Equal-Width Analytics Cards -->
+          <section class="overview-bottom-grid" aria-label="ក្រាហ្វិកវិភាគ">
+            <article class="card card-full-height hover-lift">
+              <div class="card-header">
+                <h2 class="card-title">ក្រាហ្វិកចំណាយប្រចាំខែ</h2>
+                <div class="pill-switch" role="group" aria-label="រយៈពេល">
+                  <button type="button" class="pill-switch-btn active" data-trend-range="6">៦ ខែ</button>
+                  <button type="button" class="pill-switch-btn" data-trend-range="12">១២ ខែ</button>
+                </div>
+              </div>
+              <div id="overview-trend-chart" class="trend-chart-wrap"></div>
+            </article>
+
+            <article class="card card-full-height hover-lift">
+              <div class="card-header">
+                <h2 class="card-title">ការចំណាយតាមប្រភេទ</h2>
+                <button type="button" class="btn btn-outline btn-xs" data-goto-view="categories">
+                  មើលប្រភេទ
+                </button>
+              </div>
+              <div id="overview-donut-chart" class="donut-widget"></div>
+            </article>
+          </section>
+
+          <!-- Full-Width Recent Transactions Card -->
+          <section class="overview-full-table" aria-label="បញ្ជីចំណូល-ចំណាយថ្មីៗ">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">បញ្ជីចំណូល-ចំណាយថ្មីៗ</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-view="transactions">
+                  មើលទាំងអស់ &rarr;
+                </button>
+              </div>
+
+              <div class="filter-bar">
+                <div class="filter-group">
+                  <label for="ov-search" class="sr-only">ស្វែងរក</label>
+                  <input
+                    type="search"
+                    id="ov-search"
+                    class="input"
+                    placeholder="ស្វែងរកតាមឈ្មោះ ឬលេខកូដ..."
+                  />
+                </div>
+                <div class="filter-group">
+                  <label for="ov-filter-type" class="sr-only">ចំណូល ឬចំណាយ</label>
+                  <select id="ov-filter-type" class="input">
+                    <option value="all">ទាំងអស់</option>
+                    <option value="income">ចំណូល</option>
+                    <option value="expense">ចំណាយ</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label for="ov-filter-category" class="sr-only">ប្រភេទ</label>
+                  <select id="ov-filter-category" class="input">
+                    <option value="all">គ្រប់ប្រភេទ</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label for="ov-filter-date" class="sr-only">ថ្ងៃខែ</label>
+                  <input type="date" id="ov-filter-date" class="input" title="រកតាមថ្ងៃ" />
+                </div>
+                <button type="button" id="ov-reset-filters" class="btn btn-ghost btn-sm">សម្អាត</button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>លេខកូដ</th>
+                      <th>ថ្ងៃខែ</th>
+                      <th>ការពិពណ៌នា</th>
+                      <th>ប្រភេទ</th>
+                      <th>ចំណូល / ចំណាយ</th>
+                      <th class="text-right">ទឹកប្រាក់</th>
+                      <th class="text-right">កែ / លុប</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-tx-tbody"></tbody>
+                </table>
+              </div>
+              <div id="overview-empty-state" class="empty-state hidden">
+                <p>មិនមានកំណត់ត្រាត្រូវតាមការស្វែងរកទេ។</p>
+              </div>
+              <div id="overview-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== TRANSACTIONS VIEW ==================== -->
+        <section id="view-transactions" class="view-section" aria-labelledby="transactions-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="transactions-heading" class="view-title">បញ្ជីចំណូល-ចំណាយទាំងអស់</h1>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="tx-add-btn" class="btn btn-primary btn-sm">+ បន្ថែមថ្មី</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar filter-bar-extended">
+              <div class="filter-group filter-grow">
+                <label for="tx-search">ស្វែងរក</label>
+                <input
+                  type="search"
+                  id="tx-search"
+                  class="input"
+                  placeholder="ស្វែងរកតាមឈ្មោះ ចំណាំ ឬលេខកូដ..."
+                />
+              </div>
+              <div class="filter-group">
+                <label for="tx-filter-type">ចំណូល / ចំណាយ</label>
+                <select id="tx-filter-type" class="input">
+                  <option value="all">ទាំងអស់</option>
+                  <option value="income">ចំណូល</option>
+                  <option value="expense">ចំណាយ</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="tx-filter-category">ប្រភេទ</label>
+                <select id="tx-filter-category" class="input">
+                  <option value="all">គ្រប់ប្រភេទ</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="tx-date-from">ចាប់ពីថ្ងៃ</label>
+                <input type="date" id="tx-date-from" class="input" />
+              </div>
+              <div class="filter-group">
+                <label for="tx-date-to">ដល់ថ្ងៃ</label>
+                <input type="date" id="tx-date-to" class="input" />
+              </div>
+              <div class="filter-group">
+                <label for="tx-sort-by">តម្រៀបតាម</label>
+                <select id="tx-sort-by" class="input">
+                  <option value="date-desc">ថ្ងៃខែ (ថ្មីបំផុត)</option>
+                  <option value="date-asc">ថ្ងៃខែ (ចាស់បំផុត)</option>
+                  <option value="amount-desc">ទឹកប្រាក់ (ច្រើនទៅតិច)</option>
+                  <option value="amount-asc">ទឹកប្រាក់ (តិចទៅច្រើន)</option>
+                  <option value="desc-asc">ការពិពណ៌នា (ក–អ)</option>
+                  <option value="category-asc">ប្រភេទ (ក–អ)</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="tx-page-size">បង្ហាញ</label>
+                <select id="tx-page-size" class="input">
+                  <option value="5">5 ជួរ</option>
+                  <option value="10" selected>10 ជួរ</option>
+                  <option value="15">15 ជួរ</option>
+                  <option value="20">20 ជួរ</option>
+                </select>
+              </div>
+              <div class="filter-group filter-btn-align">
+                <button type="button" id="tx-reset-filters" class="btn btn-ghost btn-sm">សម្អាត</button>
+              </div>
+            </div>
+
+            <div id="tx-filtered-summary" class="filtered-strip"></div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>លេខកូដ</th>
+                    <th>ថ្ងៃខែ</th>
+                    <th>ការពិពណ៌នា</th>
+                    <th>ប្រភេទ</th>
+                    <th>ចំណូល / ចំណាយ</th>
+                    <th>លេខវិក្កយបត្រ</th>
+                    <th class="text-right">ទឹកប្រាក់</th>
+                    <th class="text-right">កែ / លុប</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-full-tbody"></tbody>
+              </table>
+            </div>
+            <div id="tx-empty-state" class="empty-state hidden">
+              <p>មិនមានកំណត់ត្រាត្រូវតាមការស្វែងរកទេ។</p>
+            </div>
+            <div id="tx-pagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- ==================== REPORTS VIEW ==================== -->
+        <section id="view-reports" class="view-section" aria-labelledby="reports-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="reports-heading" class="view-title">របាយការណ៍ប្រាក់ចំណូល និងចំណាយ</h1>
+            </div>
+            <div class="view-header-actions">
+              <label for="report-month-filter" class="sr-only">ជ្រើសរើសខែ</label>
+              <select id="report-month-filter" class="input"></select>
+            </div>
+          </div>
+
+          <div id="report-kpi-grid" class="summary-grid"></div>
+
+          <div class="reports-grid">
+            <div class="card hover-lift">
+              <div class="card-header">
+                <h2 class="card-title">ប្រៀបធៀបចំណូល និងចំណាយតាមខែ</h2>
+              </div>
+              <div id="monthly-chart-container" class="chart-container"></div>
+            </div>
+
+            <div class="card hover-lift">
+              <div class="card-header">
+                <h2 class="card-title">ចំណាយតាមប្រភេទ</h2>
+              </div>
+              <div id="report-category-breakdown" class="breakdown-list"></div>
+            </div>
+          </div>
+
+          <div class="reports-grid reports-tables-grid">
+            <div class="card card-full-height">
+              <div class="card-header">
+                <h2 class="card-title">សង្ខេបប្រចាំខែ</h2>
+              </div>
+              <div class="table-responsive table-scroll-equal">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ខែ</th>
+                      <th class="text-right">ចំណូល</th>
+                      <th class="text-right">ចំណាយ</th>
+                      <th class="text-right">ប្រាក់សល់</th>
+                      <th class="text-right">ដង</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-monthly-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card card-full-height">
+              <div class="card-header">
+                <h2 class="card-title">សង្ខេបប្រចាំថ្ងៃ</h2>
+                <div class="pill-switch" role="group" aria-label="របៀបមើលប្រចាំថ្ងៃ">
+                  <button type="button" class="pill-switch-btn active" data-daily-mode="week">៧ ថ្ងៃ</button>
+                  <button type="button" class="pill-switch-btn" data-daily-mode="all">គ្រប់ថ្ងៃ</button>
+                </div>
+              </div>
+              <div class="table-responsive table-scroll-equal">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ថ្ងៃខែ</th>
+                      <th class="text-right">ចំណូល</th>
+                      <th class="text-right">ចំណាយ</th>
+                      <th class="text-right">ប្រាក់សល់</th>
+                      <th class="text-right">ដង</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-daily-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CATEGORIES VIEW ==================== -->
+        <section id="view-categories" class="view-section" aria-labelledby="categories-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="categories-heading" class="view-title">ប្រភេទចំណូល និងចំណាយ</h1>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="open-cat-modal-btn" class="btn btn-primary btn-sm">
+                + បង្កើតប្រភេទថ្មី
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Summary Strip -->
+          <section id="cat-summary-grid" class="summary-grid cat-summary-grid" aria-label="សង្ខេបប្រភេទ"></section>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ប្រភេទទាំងអស់</h2>
+              <div class="pill-switch" role="group" aria-label="ច្រោះប្រភេទ">
+                <button type="button" class="pill-switch-btn active" data-cat-filter="all">ទាំងអស់</button>
+                <button type="button" class="pill-switch-btn" data-cat-filter="expense">ចំណាយ</button>
+                <button type="button" class="pill-switch-btn" data-cat-filter="income">ចំណូល</button>
+              </div>
+            </div>
+            <div id="categories-list" class="categories-grid categories-scroll"></div>
+          </div>
+        </section>
+
+        <!-- ==================== PROFILE & BUDGET VIEW ==================== -->
+        <section id="view-profile" class="view-section" aria-labelledby="profile-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="profile-heading" class="view-title">គណនី និងកំណត់ថវិកា</h1>
+            </div>
+          </div>
+
+          <div id="profile-summary-card" class="card profile-summary-card hover-lift">
+            <div class="profile-summary-main">
+              <div id="profile-preview-avatar" class="user-avatar user-avatar-lg">សដ</div>
+              <div class="profile-summary-info">
+                <div class="profile-summary-name-row">
+                  <h2 id="profile-preview-name" class="profile-summary-name">សុខ ដារ៉ា</h2>
+                  <span class="badge badge-income">គណនីផ្ទាល់ខ្លួន</span>
+                </div>
+                <p id="profile-preview-contact" class="profile-summary-contact"></p>
+              </div>
+            </div>
+            <div class="profile-summary-meta">
+              <span id="profile-preview-currency" class="profile-meta-pill"></span>
+              <span id="profile-preview-updated" class="profile-meta-pill"></span>
+            </div>
+          </div>
+
+          <div class="profile-layout">
+            <div class="card card-full-height">
+              <div class="card-header">
+                <h2 class="card-title">ព័ត៌មានគណនីរបស់ខ្ញុំ</h2>
+              </div>
+              <form id="profile-form" class="form-stack" novalidate>
+                <div class="form-field">
+                  <label for="prof-name">ឈ្មោះពេញ <span class="required">*</span></label>
+                  <input type="text" id="prof-name" class="input" maxlength="60" required />
+                  <span class="field-error" id="prof-name-error"></span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="prof-email">អ៊ីមែល <span class="required">*</span></label>
+                    <input type="email" id="prof-email" class="input" placeholder="name@example.com" required />
+                    <span class="field-error" id="prof-email-error"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prof-phone">លេខទូរស័ព្ទ <span class="required">*</span></label>
+                    <input type="tel" id="prof-phone" class="input" placeholder="+855 12 345 678" required />
+                    <span class="field-error" id="prof-phone-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="prof-budget">ដែនកំណត់ចំណាយប្រចាំខែ <span class="required">*</span></label>
+                    <input type="number" id="prof-budget" class="input" step="1" min="1" required />
+                    <span class="field-error" id="prof-budget-error"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prof-currency">រូបិយប័ណ្ណ</label>
+                    <select id="prof-currency" class="input">
+                      <option value="$">ដុល្លារ ($)</option>
+                      <option value="៛">រៀល (៛)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-auto">រក្សាទុកការកំណត់</button>
+              </form>
+            </div>
+
+            <div class="card card-full-height">
+              <div class="card-header">
+                <h2 class="card-title">ស្ថានភាពទិន្នន័យ</h2>
+              </div>
+
+              <div class="storage-stats" id="storage-stats-box"></div>
+
+              <div class="data-actions-stack mt-auto">
+                <button type="button" id="profile-reset-sample-btn" class="btn btn-warning-outline">
+                  ស្តារទិន្នន័យគំរូ
+                </button>
+                <button type="button" id="profile-clear-all-btn" class="btn btn-danger-outline">
+                  លុបទិន្នន័យទាំងអស់
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT TRANSACTION MODAL ==================== -->
+  <div
+    id="transaction-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="card-title">បន្ថែមថ្មី</h2>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="បិទផ្ទាំង">
+          &times;
+        </button>
+      </div>
+
+      <form id="modal-tx-form" class="form-stack" novalidate>
+        <input type="hidden" id="modal-tx-id" value="" />
+
+        <div class="type-toggle" role="radiogroup" aria-label="ជ្រើសរើសប្រភេទ">
+          <button type="button" class="type-toggle-btn active expense" data-modal-type="expense">
+            ចំណាយ
+          </button>
+          <button type="button" class="type-toggle-btn income" data-modal-type="income">
+            ចំណូល
+          </button>
+        </div>
+        <input type="hidden" id="modal-type" value="expense" />
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="modal-amount">ចំនួនទឹកប្រាក់ <span class="required">*</span></label>
+            <input type="number" id="modal-amount" class="input" step="0.01" min="0.01" placeholder="0.00" required />
+            <span class="field-error" id="modal-amount-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="modal-date">ថ្ងៃខែ <span class="required">*</span></label>
+            <input type="date" id="modal-date" class="input" required />
+            <span class="field-error" id="modal-date-error"></span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="modal-description">ការពិពណ៌នា <span class="required">*</span></label>
+          <input
+            type="text"
+            id="modal-description"
+            class="input"
+            maxlength="80"
+            placeholder="ឧ. ទិញម្ហូបប្រចាំសប្តាហ៍"
+            required
+          />
+          <span class="field-error" id="modal-description-error"></span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="modal-category">ប្រភេទ <span class="required">*</span></label>
+            <select id="modal-category" class="input" required></select>
+            <span class="field-error" id="modal-category-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="modal-ref">លេខវិក្កយបត្រ</label>
+            <input type="text" id="modal-ref" class="input" placeholder="REF-202601" />
+            <span class="field-error" id="modal-ref-error"></span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="modal-note">ចំណាំបន្ថែម</label>
+          <textarea id="modal-note" class="input" rows="2" maxlength="200" placeholder="សរសេរចំណាំ..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-modal-btn" class="btn btn-ghost">បោះបង់</button>
+          <button type="submit" id="save-modal-btn" class="btn btn-primary">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD CATEGORY MODAL ==================== -->
+  <div
+    id="category-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cat-modal-title"
+  >
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="cat-modal-title" class="card-title">បង្កើតប្រភេទថ្មី</h2>
+        <button type="button" id="close-cat-modal-btn" class="icon-btn" aria-label="បិទផ្ទាំង">
+          &times;
+        </button>
+      </div>
+
+      <form id="category-form" class="form-stack" novalidate>
+        <div class="form-field">
+          <label for="cat-name">ឈ្មោះប្រភេទ <span class="required">*</span></label>
+          <input
+            type="text"
+            id="cat-name"
+            class="input"
+            maxlength="30"
+            placeholder="ឧ. ការសិក្សា ឬ ប្រាក់រង្វាន់"
+            required
+          />
+          <span class="field-error" id="cat-name-error"></span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="cat-type">សម្រាប់ <span class="required">*</span></label>
+            <select id="cat-type" class="input" required>
+              <option value="expense">ចំណាយ</option>
+              <option value="income">ចំណូល</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cat-color">ពណ៌សម្គាល់</label>
+            <input type="color" id="cat-color" class="input input-color" value="#0c6b63" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-cat-modal-btn" class="btn btn-ghost">បោះបង់</button>
+          <button type="submit" class="btn btn-primary">+ បន្ថែមប្រភេទ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div
+    id="confirm-modal"
+    class="modal-backdrop hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-message"
+  >
+    <div class="modal-card confirm-modal-card">
+      <div class="confirm-icon-wrap" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <h2 id="confirm-modal-title" class="confirm-title">បញ្ជាក់ការលុប</h2>
+      <p id="confirm-modal-message" class="confirm-message">តើអ្នកប្រាកដជាចង់លុបទិន្នន័យនេះមែនទេ?</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-outline">បោះបង់</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">បាទ/ចាស លុប</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/i18n.js?v=2"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js?v=2"></script>
+  <script defer src="js/validators.js"></script>
+  <script defer src="js/calculations.js?v=4"></script>
+  <script defer src="js/ui.js?v=9"></script>
+  <script defer src="js/app.js?v=6"></script>
+</body>
+</html>
